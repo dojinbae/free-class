@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지우개 없는 글쓰기 — 무료 강의</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  /* 크레킷 페이지와 같은 값: 글꼴 Pretendard, 글자 rgb(13,43,48), 흐린 글자 #737373, 단추 #7033FF·모서리 12px */
+  :root { --fg: rgb(13,43,48); --muted: #737373; --accent: #7033ff; --line: #e5e7eb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--fg); font: 16px/1.7 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 64px; text-align: center; }
+  h1 { font-size: 24px; font-weight: 700; margin: 0 0 8px; line-height: 1.4; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hint { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  #cta { margin-top: 28px; padding: 24px 16px; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); display: none; }
+  #cta.show { display: block; animation: up .4s ease; }
+  @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  #cta p { margin: 0 0 14px; }
+  .btn { display: inline-block; padding: 12px 28px; background: var(--accent); color: #fff; font-weight: 600; font-size: 17px; border-radius: 12px; text-decoration: none; }
+  .btn:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>지우개 없는 글쓰기 — 무료 강의</h1>
+  <p class="sub">AI 글을 고치지 않고, 처음부터 원하는 글이 나오게 하는 법을 보여 드립니다.</p>
+  <div class="video"><iframe id="vm" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" title="무료 강의 영상"></iframe></div>
+  <p class="hint" id="hint">영상을 보시다 보면 아래에 강의 안내가 열립니다.</p>
+  <section id="cta" aria-live="polite">
+    <p>강의 전체 내용과 값은 상세페이지에서 확인하세요.</p>
+    <a id="go" class="btn" href="#" target="_top">상세페이지 보고 신청하기</a>
+  </section>
+</main>
+
+<script>
+/* ===== 바꿔 끼우는 곳 ===== */
+var VIMEO_ID    = '76979871';                       // 판매 영상 비메오 번호(지금은 비메오 공개 시험 영상)
+var DEAL_URL    = 'https://xenonee.crekit.io/l/deals/87506mjq';
+var POSTHOG_KEY = 'PHC_KEY_HERE';                   // PostHog 프로젝트 키(phc_…). 비어 있으면 기록하지 않음
+var POSTHOG_HOST = 'https://us.i.posthog.com';
+var REVEAL_AT   = 600;                              // 실제로 본 시간(초)이 이만큼 되면 버튼이 열림. 주소에 ?t=30 을 붙이면 그 값
+/* ========================== */
+
+var params = new URLSearchParams(location.search);
+if (Number(params.get('t')) > 0) REVEAL_AT = Number(params.get('t'));
+
+// PostHog: 키가 있을 때만 켬. 이 페이지는 크레킷 밖이라 쿠키가 살아 있어 같은 사람을 이어서 셈.
+if (/^phc_/.test(POSTHOG_KEY)) {
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(POSTHOG_KEY, { api_host: POSTHOG_HOST, person_profiles: 'identified_only', capture_pageview: true });
+  posthog.register({ 블루타이머_페이지: '영상', 영상번호: params.get('v') || '' });
+}
+function track(name, props) { if (window.posthog && posthog.capture) posthog.capture(name, props || {}); }
+
+// 버튼 주소: 들어올 때 붙은 값(영상 번호 ?v= 등)을 그대로 딜 주소에 넘김. t 는 시험값이라 뺌.
+var out = new URLSearchParams(params); out.delete('t');
+var go = document.getElementById('go');
+go.href = DEAL_URL + (out.toString() ? '?' + out.toString() : '');
+go.addEventListener('click', function () { track('상세페이지_버튼_누름', { 본시간초: Math.round(watched) }); });
+
+var cta = document.getElementById('cta'), revealed = false, watched = 0, last = null, marks = {};
+function reveal(why) {
+  if (revealed) return; revealed = true;
+  cta.classList.add('show'); document.getElementById('hint').style.display = 'none';
+  track('상세페이지_버튼_열림', { 까닭: why, 본시간초: Math.round(watched) });
+}
+
+document.getElementById('vm').src = 'https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&dnt=1';
+var s = document.createElement('script'); s.src = 'https://player.vimeo.com/api/player.js';
+s.onload = function () {
+  var pl = new Vimeo.Player(document.getElementById('vm'));
+  pl.on('play', function (d) { track('영상_재생', { 위치초: Math.round(d.seconds) }); });
+  pl.on('pause', function (d) { track('영상_멈춤', { 위치초: Math.round(d.seconds), 본시간초: Math.round(watched) }); last = null; });
+  pl.on('seeked', function (d) { track('영상_건너뜀', { 위치초: Math.round(d.seconds) }); last = d.seconds; });
+  pl.on('timeupdate', function (d) {
+    // 정상 재생으로 흐른 시간만 셈(1.5초 넘게 뛴 것은 건너뛰기로 보고 안 셈)
+    if (last !== null) { var gap = d.seconds - last; if (gap > 0 && gap < 1.5) watched += gap; }
+    last = d.seconds;
+    var pct = Math.floor(d.percent * 4) * 25;           // 25·50·75%
+    if (pct > 0 && pct < 100 && !marks[pct]) { marks[pct] = 1; track('영상_진행', { 퍼센트: pct, 본시간초: Math.round(watched) }); }
+    if (watched >= REVEAL_AT) reveal('본시간');
+  });
+  pl.on('ended', function () { track('영상_끝까지', { 본시간초: Math.round(watched) }); reveal('끝까지'); });
+};
+document.head.appendChild(s);
+</script>
+</body>
+</html>
