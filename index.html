@@ -2,6 +2,164 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- ads-kit 머리말 코드 (신청 완료 = 사이트 코드의 kitTrack 한 줄) - 랜딩 만들기 도구의 「머리말 코드(head)」 칸에 이 파일 전체를 붙여 넣어요 -->
+<script>window.KIT_CONFIG = {"cta":"#go","lead":{"on":"manual"}};</script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFPRPSC2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<script>
+/* ads-kit kit-track.js v3 — window.KIT_CONFIG 를 읽어 dataLayer 에 이벤트를 넣어요. 오류가 나도 페이지는 멈추지 않아요. */
+(function () {
+ try {
+var w = window, d = document, C = w.KIT_CONFIG || {}, loc = w.location;
+if (w.__kitTrack) return;
+w.__kitTrack = { v: 3 };
+var dl = w.dataLayer = w.dataLayer || [];
+var push = function (o) { try { dl.push(o); } catch (e) {} };
+var st = function (n) { try { return w[n]; } catch (e) { return null; } };
+var SS = st("sessionStorage"), LS = st("localStorage");
+var get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
+var put = function (s, k, v) { try { s.setItem(k, v); } catch (e) {} };
+var on = function (t, ev, fn, cap) { try { t.addEventListener(ev, function (e) { try { fn(e); } catch (x) {} }, !!cap); } catch (e) {} };
+var qs = function (name, search) {
+ var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(search == null ? loc.search || "" : search);
+ try { return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null; } catch (e) { return m ? m[1] : null; }
+};
+var norm = function (p) { p = String(p || "/").split(/[?#]/)[0].replace(/\/index\.html?$/i, "/").replace(/\.html?$/i, ""); if (p.length > 1) p = p.replace(/\/+$/, ""); return p || "/"; };
+var matches = function (el, sel) { var f = el && (el.matches || el.msMatchesSelector || el.webkitMatchesSelector); try { return !!(f && sel && f.call(el, sel)); } catch (e) { return false; } };
+var closest = function (el, sel) { while (el && el.nodeType === 1) { if (matches(el, sel)) return el; el = el.parentNode; } return null; };
+// 방문자가 입력한 글은 밖으로 보내지 않는다: 입력칸(.value)은 읽지 않고, 버튼 글자는 고정 글자만 40자까지, @·숫자 6개 이상이면 버린다.
+var clean = function (s) { s = String(s || "").replace(/\s+/g, " ").replace(/^\s|\s$/g, "").slice(0, 40); return /@/.test(s) || /\d{6,}/.test(s.replace(/[\s.\-()+]/g, "")) ? "" : s; };
+var label = function (el) { return !el || /^(INPUT|TEXTAREA|SELECT|OPTION)$/i.test(String(el.tagName || "")) || el.isContentEditable ? "" : clean(el.textContent); };
+
+var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], utm = null, i;
+var only = function (o) { var r = {}, any = false; if (o && typeof o === "object") for (var k = 0; k < KEYS.length; k++) if (typeof o[KEYS[k]] === "string" && o[KEYS[k]]) { r[KEYS[k]] = o[KEYS[k]]; any = true; } return any ? r : null; };
+try { utm = only(JSON.parse(get(SS, "kit_utm") || "null")); } catch (e) {}
+if (!utm) {
+ var got = {}, any = false;
+ for (i = 0; i < KEYS.length; i++) { var v = qs(KEYS[i]); if (v) { got[KEYS[i]] = v; any = true; } }
+ if (any) { utm = got; put(SS, "kit_utm", JSON.stringify(got)); }
+}
+var parse = function (href) { var a = d.createElement("a"); a.href = href; return a; };
+var same = function (a) { return a && a.host === loc.host && /^https?:$/.test(a.protocol || ""); };
+var withUtm = function (h) {
+ var k = h.indexOf("#"), hash = k >= 0 ? h.slice(k) : ""; if (k >= 0) h = h.slice(0, k);
+ var q = h.indexOf("?") < 0 ? "" : h.slice(h.indexOf("?")), add = [];
+ for (var key in utm) if (utm.hasOwnProperty(key) && qs(key, q) == null) add.push(key + "=" + encodeURIComponent(utm[key]));
+ return add.length ? h + (q ? "&" : "?") + add.join("&") + hash : h + hash;
+};
+var decorate = function (a) {
+ if (!utm || !a || !a.getAttribute) return;
+ var href = a.getAttribute("href");
+ if (!href || /^\s*(#|mailto:|tel:|sms:|javascript:)/i.test(href) || a.hasAttribute && a.hasAttribute("download") || /\.(pdf|zip|hwp|docx?|xlsx?|pptx?)(\?|#|$)/i.test(href) || !same(a)) return;
+ var n = withUtm(String(a.href)); if (n !== String(a.href)) a.href = n;
+};
+var decorateForm = function (f) {
+ if (!utm || !f || String(f.getAttribute && f.getAttribute("method") || "get").toLowerCase() !== "get") return;
+ if (!same(parse((f.getAttribute && f.getAttribute("action")) || loc.href))) return;
+ for (var key in utm) if (utm.hasOwnProperty(key) && !(f.elements && f.elements[key])) { var inp = d.createElement("input"); inp.type = "hidden"; inp.name = key; inp.value = utm[key]; f.appendChild(inp); }
+};
+var decorateAll = function () { try { var as = d.querySelectorAll("a[href]"); for (var j = 0; j < as.length; j++) decorate(as[j]); } catch (e) {} };
+
+var RULES = ["lead", "begin_checkout", "purchase"], TXN = ["orderId", "order_id", "orderNo", "paymentKey", "merchant_uid", "imp_uid", "tid", "transactionId"];
+var ruleOf = function (n) { var r = C[n === "begin_checkout" ? "checkout" : n]; return r && typeof r === "object" ? r : null; };
+var visited = function () { return !!get(SS, "kit_site"); };
+var fire = function (name, how, params) {
+ // 결제 완료는 완료 페이지(page)나 직접 부른 kitTrack 에서만. 클릭·제출은 「의도」라 결제 시작으로만 센다.
+ if (name === "purchase" && how !== "page" && how !== "manual") name = "begin_checkout";
+ if (name === "lead" && how === "click") name = "lead_intent";
+ var r = ruleOf(name) || {}, p = { event: "kit_" + name }, x; params = params || {};
+ for (x in params) if (params.hasOwnProperty(x)) p[x] = params[x];
+ if ((name === "lead" || name === "lead_intent") && !p.method) p.method = how === "submit" ? "form" : how;
+ if (how === "page" || how === "click") p.kit_verified = how === "page" ? "session" : "click";
+ if (how === "manual") p.kit_verified = "manual";
+ var dk = "kit_done_" + name;
+ if (name === "purchase") {
+  var tx = p.transaction_id, src = "kitTrack";
+  if (!tx) { src = "page_url"; tx = r.idParam && qs(r.idParam); }
+  for (i = 0; !tx && i < TXN.length; i++) tx = qs(TXN[i]);
+  p.value = Number(p.value != null ? p.value : r.value != null ? r.value : C.value) || 0;
+  p.currency = p.currency || r.currency || C.currency || "KRW";
+  if (tx) {
+   p.transaction_id = String(tx); p.kit_verified = "order_id"; p.transaction_id_source = src;
+   if (get(LS, "kit_tx_" + tx) || get(SS, "kit_tx_" + tx)) return;
+   put(LS, "kit_tx_" + tx, "1"); put(SS, "kit_tx_" + tx, "1");
+  } else {
+   if (!visited()) return;
+   p.transaction_id = "kit-" + new Date().getTime() + "-" + Math.floor(Math.random() * 1e6);
+   p.transaction_id_source = "generated";
+   if (get(SS, dk)) return; put(SS, dk, "1");
+  }
+ } else { if (get(SS, dk)) return; put(SS, dk, "1"); }
+ if (utm) p.kit_utm_content = utm.utm_content || "";
+ push(p);
+};
+w.kitTrack = function (name, params) { try { for (var k = 0; k < RULES.length; k++) if (RULES[k] === name) fire(name, "manual", params); } catch (e) {} };
+var isConvPage = function (path) {
+ for (var k = 0; k < RULES.length; k++) { var r = ruleOf(RULES[k]); if (r && r.on === "page" && r.path) { var ps = [].concat(r.path); for (var j = 0; j < ps.length; j++) if (norm(ps[j]) === norm(path)) return RULES[k] === "begin_checkout" ? 2 : 1; } }
+ return 0;
+};
+var pageRules = function () {
+ var path = loc.pathname;
+ for (var k = 0; k < RULES.length; k++) {
+  var r = ruleOf(RULES[k]);
+  if (r && r.on === "page" && r.path && visited()) { var ps = [].concat(r.path); for (var j = 0; j < ps.length; j++) if (norm(ps[j]) === norm(path)) { fire(RULES[k], "page"); break; } }
+ }
+ if (isConvPage(path) !== 1) put(SS, "kit_site", "1");
+};
+
+var CTA = C.cta || '[data-kit="cta"]';
+var ctaId = function (el) {
+ var id = clean(el.getAttribute("data-kit-id")) || clean(el.id); if (id) return id;
+ try { var all = d.querySelectorAll(CTA); for (var j = 0; j < all.length; j++) if (all[j] === el) return "cta-" + (j + 1); } catch (e) {}
+ return "cta";
+};
+on(d, "click", function (e) {
+ var t = e.target, cta = closest(t, CTA);
+ if (cta) push({ event: "kit_cta_click", cta_id: ctaId(cta), cta_text: label(cta) });
+ for (var k = 0; k < RULES.length; k++) { var r = ruleOf(RULES[k]); if (r && r.on === "click" && closest(t, r.selector)) fire(RULES[k], "click"); }
+ decorate(closest(t, "a[href]"));
+}, true);
+on(w, "submit", function (e) {
+ var f = e.target;
+ if (e.defaultPrevented) return;
+ if (f && f.checkValidity && !f.checkValidity()) return;
+ for (var k = 0; k < RULES.length; k++) { var r = ruleOf(RULES[k]); if (r && r.on === "submit" && matches(f, r.selector || "form")) fire(RULES[k], "submit"); }
+ decorateForm(f);
+});
+
+var MARKS = [25, 50, 75, 90], sent = {}, timer = null, scrolled = false;
+var check = function () {
+ timer = null;
+ var de = d.documentElement || {}, b = d.body || {};
+ var full = Math.max(de.scrollHeight || 0, b.scrollHeight || 0, 1), view = de.clientHeight || w.innerHeight || 0;
+ var top = w.pageYOffset || de.scrollTop || b.scrollTop || 0;
+ if (!scrolled || de.scrollHeight < w.innerHeight * 1.5) return;
+ var pct = (top + view) / full * 100;
+ for (var k = 0; k < MARKS.length; k++) if (pct >= MARKS[k] && !sent[MARKS[k]]) { sent[MARKS[k]] = 1; push({ event: "kit_scroll", percent: MARKS[k] }); }
+};
+var later = function () { if (!timer) timer = setTimeout(check, 150); };
+on(w, "scroll", function () { var de = d.documentElement || {}, b = d.body || {}; if ((w.pageYOffset || de.scrollTop || b.scrollTop) && de.scrollHeight >= w.innerHeight * 1.5) { scrolled = true; later(); } }); on(w, "resize", later); on(w, "load", later);
+
+var last = null;
+var route = function () {
+ if (last === null || norm(loc.pathname) === last) return;
+ last = norm(loc.pathname); put(SS, "kit_site", "1"); sent = {}; scrolled = false;
+ pageRules(); decorateAll(); later();
+};
+var H = w.history;
+if (H) { var wrap = function (m) { var o = H[m]; if (typeof o === "function") H[m] = function () { var r = o.apply(this, arguments); try { route(); } catch (e) {} return r; }; }; wrap("pushState"); wrap("replaceState"); }
+on(w, "popstate", route); on(w, "hashchange", route);
+
+var ready = false;
+var start = function () { if (ready) return; ready = true; last = norm(loc.pathname); decorateAll(); pageRules(); later(); };
+if (d.readyState === "loading") { on(d, "DOMContentLoaded", start); on(w, "load", start); } else start();
+ } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지우개 없는 글쓰기 — 무료 강의</title>
 <meta name="robots" content="noindex">
@@ -26,6 +184,9 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFPRPSC2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <main>
   <h1>지우개 없는 글쓰기 — 무료 강의</h1>
   <p class="sub">AI 글을 고치지 않고, 처음부터 원하는 글이 나오게 하는 법을 보여 드립니다.</p>
@@ -88,6 +249,8 @@ s.onload = function () {
   pl.on('ended', function () { track('영상_끝까지', { 본시간초: Math.round(watched) }); reveal('끝까지'); });
 };
 document.head.appendChild(s);
+// 광고 숫자: 이 페이지가 열리면 신청 1건(신청하면 이 페이지로 넘어옴)
+document.addEventListener('DOMContentLoaded', function(){ window.kitTrack && kitTrack('lead'); });
 </script>
 </body>
 </html>
