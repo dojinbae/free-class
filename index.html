@@ -182,6 +182,140 @@ if (d.readyState === "loading") { on(d, "DOMContentLoaded", start); on(w, "load"
   .btn { display: inline-block; padding: 12px 28px; background: var(--accent); color: #fff; font-weight: 600; font-size: 17px; border-radius: 12px; text-decoration: none; }
   .btn:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
 </style>
+<!-- site-measure:head -->
+<script>
+(function () {
+  var C = {"site":"블루타이머 영상 페이지","biz":"블루타이머","choice":"둘다","phKey":"phc_vnaNAYA8r9QnsyWWhmePGH7EkgzXoQVQq37XUu5MAimD","phHost":"https://us.i.posthog.com","ga4":"G-6B2RTZ5SSE","gtm":true,"heatmaps":true,"autocapture":true,"pageleave":true,"pageview":"history_change","recording":true,"mask":true,"ga4Load":true};
+  var w = window, d = document;
+
+  var m = /[?&]sm_off=([01])(?:&|$)/.exec(location.search);
+  var off = false;
+  try {
+    if (m) { if (m[1] === '1') localStorage.setItem('sm_off', '1'); else localStorage.removeItem('sm_off'); }
+    off = localStorage.getItem('sm_off') === '1';
+  } catch (e) {}
+  if (m && m[1] === '1') off = true;
+  if (off) {
+    w.__sm = { off: true, choice: C.choice, ga4: C.ga4, gtm: C.gtm };
+    w.siteTrack = function () {};
+    return;
+  }
+
+  var PII_NAME = /^(name|email|e-mail|phone|tel|mobile|이름|이메일|연락처|전화|전화번호|휴대폰)$/i;
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var TEL = /^\+?\d[\d\- ]{7,}\d$/;
+  function cleanUrl(u) {
+    try {
+      if (!u) return u;
+      var x = new URL(u, location.href), keys = [];
+      x.searchParams.forEach(function (v, k) { if (PII_NAME.test(k) || MAIL.test(v) || TEL.test(v)) keys.push(k); });
+      if (!keys.length) return u;
+      for (var i = 0; i < keys.length; i++) x.searchParams.set(keys[i], '***');
+      return x.toString();
+    } catch (e) { return u; }
+  }
+  // 주소에 붙은 이름, 메일, 휴대폰 번호는 기록을 켜기 전에 주소창에서 뺀다. 화면 녹화는 쪽 안 링크를 전체 주소로 담아, 보낼 때 가리는 것만으로는 새어 나간다.
+  // 번호는 휴대폰 꼴만 뺀다(주문 번호처럼 쪽이 읽어 쓰는 긴 숫자는 둔다).
+  try {
+    var now = new URL(location.href), drop = [];
+    now.searchParams.forEach(function (v, k) { if (PII_NAME.test(k) || MAIL.test(v) || /^(\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}$/.test(v)) drop.push(k); });
+    if (drop.length) {
+      for (var j = 0; j < drop.length; j++) now.searchParams.delete(drop[j]);
+      history.replaceState(history.state, '', now.href);
+    }
+  } catch (e) {}
+  function cleanDeep(v, depth) {
+    if (typeof v === 'string') return /^https?:/i.test(v) ? cleanUrl(v) : v;
+    if (depth > 6 || !v || typeof v !== 'object') return v;
+    for (var k in v) { if (k !== '$snapshot_data') v[k] = k === '$heatmap_data' ? cleanKeys(v[k]) : cleanDeep(v[k], depth + 1); }
+    return v;
+  }
+  function cleanKeys(o) {
+    if (!o || typeof o !== 'object') return o;
+    var n = {};
+    for (var u in o) n[cleanUrl(u)] = o[u];
+    return n;
+  }
+  function maskRequest(r) {
+    if (r && r.name) r.name = cleanUrl(r.name);
+    if (r && r.url) r.url = cleanUrl(r.url);
+    return r;
+  }
+
+  var ph = false, ga = false;
+
+  if (C.choice === '둘다' || C.choice === '녹화빼고') {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    w.posthog.init(C.phKey, {
+      api_host: C.phHost,
+      person_profiles: 'identified_only',
+      capture_pageview: C.pageview,
+      capture_pageleave: C.pageleave,
+      autocapture: C.autocapture,
+      enable_heatmaps: C.heatmaps,
+      disable_session_recording: !C.recording,
+      session_recording: { maskAllInputs: C.mask, maskCapturedNetworkRequestFn: maskRequest, maskNetworkRequestFn: maskRequest },
+      before_send: function (ev) {
+        try {
+          if (ev) {
+            if (ev.properties) cleanDeep(ev.properties, 0);
+            if (ev.$set) cleanDeep(ev.$set, 0);
+            if (ev.$set_once) cleanDeep(ev.$set_once, 0);
+          }
+        } catch (e) {}
+        return ev;
+      }
+    });
+    w.posthog.register({ site: C.site, biz: C.biz });
+    var st = /[?&]sm_test=([A-Za-z0-9_-]+)/.exec(location.search);
+    if (st) w.posthog.register({ sm_test: st[1] });
+    ph = true;
+  }
+
+  if (C.choice !== '안달기' && !C.gtm && /^G-[A-Z0-9]+$/.test(C.ga4 || '')) {
+    w.dataLayer = w.dataLayer || [];
+    if (!w.gtag) w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    var opt = {};
+    var here = cleanUrl(location.href);
+    if (here !== location.href) opt.page_location = here;
+    if (d.referrer) { var ref = cleanUrl(d.referrer); if (ref !== d.referrer) opt.page_referrer = ref; }
+    w.gtag('config', C.ga4, opt);
+    if (C.ga4Load) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4);
+      (d.head || d.documentElement).appendChild(s);
+    }
+    ga = true;
+  }
+
+  w.siteTrack = function (name, params) {
+    try {
+      if (ph) w.posthog.capture(name, params || {});
+      if (ga) w.gtag('event', name, params || {});
+      if (C.gtm && C.choice !== '안달기') {
+        var o = { event: name };
+        for (var k in params) o[k] = params[k];
+        (w.dataLayer = w.dataLayer || []).push(o);
+      }
+    } catch (e) {}
+  };
+
+  d.addEventListener('click', function (ev) {
+    try {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-track]') : null;
+      if (!t) return;
+      var hidden = t.closest('.ph-no-capture') || t.querySelector('.ph-no-capture');
+      var label = hidden ? '' : (t.innerText || t.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      w.siteTrack(t.getAttribute('data-track'), { label: label });
+    } catch (e) {}
+  }, true);
+
+  w.__sm = { off: false, choice: C.choice, ga4: C.ga4, gtm: C.gtm };
+})();
+</script>
+<!-- /site-measure:head -->
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -196,6 +330,7 @@ if (d.readyState === "loading") { on(d, "DOMContentLoaded", start); on(w, "load"
     <p>강의 전체 내용과 값은 상세페이지에서 확인하세요.</p>
     <a id="go" class="btn" href="#" target="_top">상세페이지 보고 신청하기</a>
   </section>
+  <p class="hint" style="margin-top:40px"><a href="privacy.html" style="color:inherit">개인정보 처리방침</a></p>
 </main>
 
 <script>
@@ -210,12 +345,8 @@ var REVEAL_AT   = 600;                              // 실제로 본 시간(초)
 var params = new URLSearchParams(location.search);
 if (Number(params.get('t')) > 0) REVEAL_AT = Number(params.get('t'));
 
-// PostHog: 키가 있을 때만 켬. 이 페이지는 크레킷 밖이라 쿠키가 살아 있어 같은 사람을 이어서 셈.
-if (/^phc_/.test(POSTHOG_KEY)) {
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init(POSTHOG_KEY, { api_host: POSTHOG_HOST, person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true, autocapture: true, enable_heatmaps: true }); // 떠날 때 스크롤 깊이·머문 시간, 클릭, 히트맵, 화면 녹화(프로젝트 설정에서 녹화가 켜져 있어야 함)
-  posthog.register({ 블루타이머_페이지: '영상', 영상번호: params.get('v') || '' });
-}
+// PostHog는 머리의 사이트측정 코드(site-measure:head)가 켠다(주소의 이름·메일은 그 코드가 먼저 지운다). 여기서는 이 쪽 이름표만 붙인다.
+if (window.posthog) posthog.register({ 블루타이머_페이지: '영상', 영상번호: params.get('v') || '' });
 function track(name, props) { if (window.posthog && posthog.capture) posthog.capture(name, props || {}); }
 
 // 버튼 주소: 들어올 때 붙은 값(영상 번호 ?v= 등)을 그대로 딜 주소에 넘김. t 는 시험값이라 뺌.
@@ -252,5 +383,36 @@ document.head.appendChild(s);
 // 광고 숫자: 이 페이지가 열리면 신청 1건(신청하면 이 페이지로 넘어옴)
 document.addEventListener('DOMContentLoaded', function(){ window.kitTrack && kitTrack('lead'); });
 </script>
+<!-- site-measure:body -->
+<script>
+if (window.__sm && !window.__sm.off && window.posthog) {
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var root = document.querySelector('main'); if (!root) return;
+  var bs = [].filter.call(root.children, function (c) { return !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(c.tagName); }), n = bs.length; if (!n) return;
+  var rep = {}, next = 5, maxPos = 0, total = 0, vis = {}, dwell = {};
+  for (var k = 1; k <= 20; k++) rep[k * 5] = bs[Math.min(n - 1, Math.ceil(n * k / 20) - 1)];
+  function label(el) { var t = '', x = el; while (x && !t) { if (!/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(x.tagName)) { t = (x.closest('.ph-no-capture') || x.querySelector('.ph-no-capture')) ? '[가림]' : ((x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40) || (x.tagName === 'IMG' || x.querySelector('img') ? '[사진]' : '')); } x = x.nextElementSibling; } return t; }
+  // 빠르게 내려 건너뛴 칸도 빠뜨리지 않게, 더 깊은 칸이 보이면 그 앞 칸까지 차례로 「처음 봄」으로 센다
+  function reach(q) { while (next <= q && next <= 100) { var t = label(rep[next]);
+      posthog.capture('소개_자리_봄', { 자리: next, 글: t }); if (window.gtag) gtag('event', 'desc_position', { position: next, label: t }); next += 5; } }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    var el = e.target, q = el.__pos;
+    // 처음 관찰할 때는 안 보이는 칸도 한 번씩 알려 온다. 보임이 바뀐 때만 센다(그냥 빼면 숫자가 음수가 되어 머문 초가 0으로 남는다, 2026-12-10)
+    if (e.isIntersecting !== !!el.__vis) { el.__vis = e.isIntersecting; vis[q] = (vis[q] || 0) + (e.isIntersecting ? 1 : -1); }
+    if (e.isIntersecting && q > maxPos) { maxPos = q; reach(q); }
+  }); });
+  for (var i = 0; i < n; i++) { bs[i].__pos = Math.ceil((i + 1) * 20 / n) * 5; io.observe(bs[i]); }
+  setInterval(function () { if (document.visibilityState !== 'visible') return; var any = 0;
+    for (var q in vis) if (vis[q] > 0) { dwell[q] = (dwell[q] || 0) + 1; any = 1; } if (any) total++; }, 1000);
+  var lastSig = '';
+  function bye() { var d = JSON.stringify(dwell), sig = maxPos + '|' + total + '|' + d; if (sig === lastSig || (!maxPos && !total)) return; lastSig = sig; // 탭을 다시 열었다 닫으면 더 쌓인 값으로 한 번 더 보냄(마지막 것이 최종)
+    posthog.capture('소개_떠남', { 자리: maxPos, 머문초: d, 총초: total }, { transport: 'sendBeacon' }); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') bye(); });
+  window.addEventListener('pagehide', bye);
+})();
+}
+</script>
+<!-- /site-measure:body -->
 </body>
 </html>
