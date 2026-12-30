@@ -26,6 +26,7 @@
   if (m && m[1] === '1') off = true;
   if (off) {
     clearTrackCookies();
+    if (C.ga4) w['ga-disable-' + C.ga4] = true;
     w.__sm = { off: true, choice: C.choice, clarity: C.clarity, ga4: C.ga4, gtm: C.gtm };
     w.siteTrack = function () {};
     return;
@@ -637,11 +638,13 @@ document.querySelectorAll('a.buy').forEach(function (a) {
   });
 });
 </script>
+
 <!-- site-measure:body -->
 <script>
 if (window.__sm && !window.__sm.off) {
 (function () {
-  if (!('IntersectionObserver' in window)) return;
+  function smOk() { return Boolean(window.__sm && !window.__sm.off); }
+  if (!('IntersectionObserver' in window) || !smOk()) return;
   var root = document.querySelector('main'); if (!root) return;
   var NOT_BOX = /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/;
   function waiting(strict) {
@@ -671,15 +674,17 @@ if (window.__sm && !window.__sm.off) {
   }
 
   function clOk() {
-    return typeof window.clarity === 'function' && !(window.__sm && window.__sm.clStopped && window.__sm.clStopped());
+    return smOk() && typeof window.clarity === 'function' && !(window.__sm.clStopped && window.__sm.clStopped());
   }
 
   function start() {
+    if (!smOk()) return;
     var bs = [].filter.call(root.children, function (c) { return !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(c.tagName); }), n = bs.length; if (!n) return;
     var rep = {}, next = 5, maxPos = 0, total = 0, vis = {}, dwell = {};
     for (var k = 1; k <= 20; k++) rep[k * 5] = bs[Math.min(n - 1, Math.ceil(n * k / 20) - 1)];
     function label(el) { var t = '', x = el; while (x && !t) { if (!/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(x.tagName)) { t = (x.closest('.ph-no-capture, [data-clarity-mask="true"]') || x.querySelector('.ph-no-capture, [data-clarity-mask="true"]')) ? '[hidden]' : ((x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40) || (x.tagName === 'IMG' || x.querySelector('img') ? '[image]' : '')); } x = x.nextElementSibling; } return t; }
     function reach(q) {
+      if (!smOk()) return;
       while (next <= q && next <= 100) {
         var t = label(rep[next]);
         if (window.gtag) window.gtag('event', 'desc_position', { position: next, label: t });
@@ -706,7 +711,7 @@ if (window.__sm && !window.__sm.off) {
     }, 1000);
     var lastSig = '';
     function bye() {
-      if (window.__sm && window.__sm.pageleave === false) return;
+      if (!smOk() || window.__sm.pageleave === false) return;
       var d = compactDwell(dwell), sig = maxPos + '|' + total + '|' + d;
       if (sig === lastSig || (!maxPos && !total)) return;
       lastSig = sig;
@@ -724,5 +729,4 @@ if (window.__sm && !window.__sm.off) {
 }
 </script>
 <!-- /site-measure:body -->
-
 </body></html>
