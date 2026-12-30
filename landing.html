@@ -1,0 +1,728 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>딸깍으로 끝내는 지우개 없는 AI 글쓰기 강의</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><style>body{margin:0;background:transparent}.desc{max-width:720px;margin:0 auto;padding:8px;font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:rgb(13,43,48);word-break:keep-all;overflow-wrap:anywhere}.desc p{margin:0}.desc h1,.desc h2,.desc h3,.desc h4{margin:0;line-height:1.4;font-weight:700}.desc h1{font-size:32px}.desc h3{font-size:24px}.desc h4{font-size:20px}.desc hr{border:0;border-top:1px solid #e5e7eb;margin:16px 0}.desc img{display:block;width:100%;height:auto;margin:0 auto}</style><style>.buy{display:inline-block;background:#1d4ed8;color:#fff;font-size:20px;font-weight:700;padding:16px 36px;border-radius:12px;text-decoration:none}.stack{max-width:520px;margin:0 auto;font-size:17px;text-align:left}.stack p{margin:6px 0}.amt{color:#b91c1c;white-space:nowrap}html,body{background:#fff}</style>
+<!-- site-measure:head -->
+<script>
+(function () {
+  var C = {"site":"블루타이머 영상 페이지","biz":"블루타이머","choice":"둘다","clarity":"100yzhpgocc","ga4":"G-6B2RTZ5SSE","gtm":false,"heatmaps":true,"autocapture":true,"pageleave":true,"pageview":"history_change","recording":true,"mask":true,"ga4Load":true,"secret":[]};
+  var w = window, d = document;
+
+  function clearTrackCookies() {
+    try {
+      var domains = ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')];
+      d.cookie.split(/;\s*/).forEach(function (c) {
+        var k = c.split('=')[0];
+        if (/^(_clck|_clsk|CLID|ANONCHK|MR|MUID|SM|_ga)/.test(k)) {
+          domains.forEach(function (dm) { d.cookie = k + '=; Max-Age=0; path=/' + dm; });
+        }
+      });
+    } catch (e) {}
+  }
+
+  var m = /[?&]sm_off=([01])(?:&|$)/.exec(location.search);
+  var off = false;
+  try {
+    if (m) { if (m[1] === '1') localStorage.setItem('sm_off', '1'); else localStorage.removeItem('sm_off'); }
+    off = localStorage.getItem('sm_off') === '1';
+  } catch (e) {}
+  if (m && m[1] === '1') off = true;
+  if (off) {
+    clearTrackCookies();
+    w.__sm = { off: true, choice: C.choice, clarity: C.clarity, ga4: C.ga4, gtm: C.gtm };
+    w.siteTrack = function () {};
+    return;
+  }
+
+  var PII_NAME = /^(name|email|e-mail|phone|tel|mobile|이름|이메일|연락처|전화|전화번호|휴대폰)$/i;
+  var SECRET = C.secret || [];
+  function secretKey(k) { for (var i = 0; i < SECRET.length; i++) if (SECRET[i] === k) return true; return false; }
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var TEL = /^\+?\d[\d\- ]{7,}\d$/;
+  function cleanUrl(u) {
+    if (C.mask === false) return u;
+    try {
+      if (!u) return u;
+      var x = new URL(u, location.href), keys = [];
+      x.searchParams.forEach(function (v, k) { if (PII_NAME.test(k) || secretKey(k) || MAIL.test(v) || TEL.test(v)) keys.push(k); });
+      if (!keys.length) return u;
+      for (var i = 0; i < keys.length; i++) x.searchParams.set(keys[i], '***');
+      return x.toString();
+    } catch (e) { return u; }
+  }
+  function hasSecretUrl(u) {
+    if (!SECRET.length) return false;
+    try {
+      var x = new URL(u || location.href, location.href);
+      for (var i = 0; i < SECRET.length; i++) {
+        if (x.searchParams.has(SECRET[i])) return true;
+        var re = new RegExp('(?:^|[#&?])' + SECRET[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=');
+        if (re.test(x.hash || '')) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // 주소에 붙은 이름, 메일, 휴대폰 번호는 기록을 켜기 전에 주소창에서 뺀다.
+  if (C.mask !== false) {
+    try {
+      var now = new URL(location.href), drop = [];
+      now.searchParams.forEach(function (v, k) { if (PII_NAME.test(k) || MAIL.test(v) || /^(\+?82[- ]?)?0?1[016789][- ]?\d{3,4}[- ]?\d{4}$/.test(v)) drop.push(k); });
+      if (drop.length) {
+        for (var j = 0; j < drop.length; j++) now.searchParams.delete(drop[j]);
+        history.replaceState(history.state, '', now.href);
+      }
+    } catch (e) {}
+  }
+
+  // .ph-no-capture 상자에 data-clarity-mask="true" 를 자동 동기화한다(화면이 바뀌며 클래스가 붙고 떨어져도 즉시 반영).
+  function syncMaskNode(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (C.mask === false) return;
+    if (el.classList && el.classList.contains('ph-no-capture')) {
+      if (!el.hasAttribute('data-clarity-mask')) el.setAttribute('data-sm-auto-mask', '1');
+      el.setAttribute('data-clarity-mask', 'true');
+    } else if (el.getAttribute && el.getAttribute('data-sm-auto-mask') === '1') {
+      el.removeAttribute('data-clarity-mask');
+      el.removeAttribute('data-sm-auto-mask');
+    }
+  }
+  function syncMaskAll(root) {
+    if (C.mask === false || !root) return;
+    syncMaskNode(root);
+    if (root.querySelectorAll) {
+      var list = root.querySelectorAll('.ph-no-capture, [data-sm-auto-mask]');
+      for (var i = 0; i < list.length; i++) syncMaskNode(list[i]);
+    }
+  }
+  if (C.mask !== false) {
+    syncMaskAll(d.documentElement);
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { syncMaskAll(d.documentElement); });
+    if (w.MutationObserver && d.documentElement) {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) {
+          var mu = ms[i];
+          if (mu.type === 'attributes') syncMaskNode(mu.target);
+          else if (mu.addedNodes) {
+            for (var k = 0; k < mu.addedNodes.length; k++) syncMaskAll(mu.addedNodes[k]);
+          }
+        }
+      }).observe(d.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  var cl = false, clStopped = false, ga = false;
+  var st = /[?&]sm_test=([A-Za-z0-9_-]+)/.exec(location.search);
+
+  function stopClarity() {
+    if (!cl || clStopped) return;
+    clStopped = true;
+    try { if (w.clarity) w.clarity('stop'); } catch (e) {}
+  }
+
+  var wantsCl = (C.choice === '둘다' || C.choice === '클레어리티만') && C.recording !== false;
+  var clId = String(C.clarity || '').trim();
+  if (wantsCl && clId && !hasSecretUrl(location.href)) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+      y = l.getElementsByTagName(r)[0];
+      if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+      else (l.head || l.documentElement).appendChild(t);
+    })(w, d, 'clarity', 'script', clId);
+    if (C.site) w.clarity('set', 'site', C.site);
+    if (C.biz) w.clarity('set', 'biz', C.biz);
+    if (st) w.clarity('set', 'sm_test', st[1]);
+    cl = true;
+  }
+
+  var wantsGa = C.choice !== '안달기' && C.choice !== '클레어리티만';
+  if (wantsGa && C.gtm) {
+    w.dataLayer = w.dataLayer || [];
+    if (!w.gtag) w.gtag = function () { w.dataLayer.push(arguments); };
+    ga = true;
+  } else if (wantsGa && /^G-[A-Z0-9]+$/.test(C.ga4 || '')) {
+    w.dataLayer = w.dataLayer || [];
+    if (!w.gtag) w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    var opt = {};
+    var here = cleanUrl(location.href);
+    if (here !== location.href) opt.page_location = here;
+    if (d.referrer) { var ref = cleanUrl(d.referrer); if (ref !== d.referrer) opt.page_referrer = ref; }
+    if (C.pageview === false) opt.send_page_view = false;
+    w.gtag('config', C.ga4, opt);
+    if (C.ga4Load !== false) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4);
+      (d.head || d.documentElement).appendChild(s);
+    }
+    ga = true;
+  }
+
+  // 한 쪽짜리 앱이 ?r=결과번호 같은 비밀 주소로 바꾸기 직전에 Clarity를 멈추고, GA4에는 가린 주소를 넘긴다.
+  if (SECRET.length) {
+    var syncLoc = function () {
+      if (hasSecretUrl(location.href)) stopClarity();
+      if (ga) { try { w.gtag('set', { page_location: cleanUrl(location.href) }); } catch (e) {} }
+    };
+    ['pushState', 'replaceState'].forEach(function (k) {
+      var orig = w.history && w.history[k];
+      if (typeof orig !== 'function') return;
+      w.history[k] = function () {
+        try { if (arguments.length >= 3 && arguments[2] != null && hasSecretUrl(String(arguments[2]))) stopClarity(); } catch (e) {}
+        var r = orig.apply(this, arguments);
+        syncLoc();
+        return r;
+      };
+    });
+    w.addEventListener('popstate', syncLoc);
+    w.addEventListener('hashchange', syncLoc);
+  }
+
+  function cleanParams(params) {
+    if (!params || typeof params !== 'object') return {};
+    if (C.mask === false) return params;
+    var out = {};
+    for (var k in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, k)) continue;
+      if (PII_NAME.test(k) || secretKey(k)) continue;
+      var v = params[k];
+      if (typeof v === 'string') {
+        if (MAIL.test(v) || TEL.test(v)) continue;
+        if (/^https?:/i.test(v)) v = cleanUrl(v);
+      }
+      out[k] = v;
+    }
+    return out;
+  }
+
+  w.siteTrack = function (name, params) {
+    try {
+      if (!name) return;
+      var safe = cleanParams(params);
+      if (cl && !clStopped && w.clarity && C.autocapture !== false) w.clarity('event', String(name));
+      if (ga && w.gtag) w.gtag('event', String(name), safe);
+    } catch (e) {}
+  };
+
+  if (C.autocapture !== false) {
+    d.addEventListener('click', function (ev) {
+      try {
+        var t = ev.target && ev.target.closest ? ev.target.closest('[data-track]') : null;
+        if (!t) return;
+        var hidden = C.mask !== false && (t.closest('.ph-no-capture, [data-clarity-mask="true"]') || t.querySelector('.ph-no-capture, [data-clarity-mask="true"]'));
+        var label = hidden ? '' : (t.innerText || t.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+        w.siteTrack(t.getAttribute('data-track'), { label: label });
+      } catch (e) {}
+    }, true);
+  }
+
+  w.__sm = {
+    off: false,
+    choice: C.choice,
+    clarity: clId,
+    ga4: C.ga4,
+    gtm: C.gtm,
+    clStopped: function () { return clStopped; },
+    stopClarity: stopClarity
+  };
+})();
+</script>
+<!-- /site-measure:head -->
+</head><body>
+<main class="desc">
+<h4 style="text-align:center;"><span style="font-size: 24px;">AI로 블로그 쓰면</span><br><span style="font-size: 24px;">저품질 된다던데요?</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">맞아요.</span><br><span style="font-size: 19px;">대충쓰면 그렇습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/1e248448-1753-4797-bec8-237c2cdeae5e" alt="저품질 블로그 월별 조회수 그래프" data-asset-file-key="site/xoNelmZYAVZDQ6zV/1e248448-1753-4797-bec8-237c2cdeae5e"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">여전히 많은 사람들이</span><br><span style="font-size: 19px;">AI로 글을 써서</span><br><span style="font-size: 19px;">저품질이 됐다고 합니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그런데 저는 리스크가 크다는</span><br><span style="font-size: 19px;"><strong>병원 블로그 대행도</strong></span><br><span style="font-size: 19px;"><strong>AI로 씁니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/6fd539ee-358a-4929-b7e8-3c92c1ac338e" alt="광고주 원장님들 카톡 화면" data-asset-file-key="site/xoNelmZYAVZDQ6zV/6fd539ee-358a-4929-b7e8-3c92c1ac338e"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">심지어 </span><span style="font-size: 19px;"><strong><u>매출도 올려드리고</u></strong></span><span style="font-size: 19px;"> 있죠.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">얼마 전 미팅에서도</span><br><span style="font-size: 19px;">원장님이 먼저</span><br><span style="font-size: 19px;"><strong>「글이 너무 좋다」</strong></span><span style="font-size: 19px;">고</span><br><span style="font-size: 19px;">말씀해 주셨어요 :)</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그렇게 쓴 글로</span><br><span style="font-size: 19px;"><strong>매달 대기업 직장인 월급</strong></span><span style="font-size: 19px;">을</span><br><span style="font-size: 19px;">벌고 있습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/c4acd107-9590-486b-8634-d8f0b5fb4830" alt="통장 입금 내역" data-asset-file-key="site/xoNelmZYAVZDQ6zV/c4acd107-9590-486b-8634-d8f0b5fb4830"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">이게 없었다면</span><br><span style="font-size: 19px;">이 많은 블로그를</span><br><span style="font-size: 19px;">혼자 관리하지도 못했을 거예요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h3 style="text-align:center;"><span style="font-size: 36px;">근데 나는</span><br><span style="font-size: 36px;">대행도 안 하는데,</span><br><span style="font-size: 36px;">나도 될까요?</span></h3>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">네.</span><br><span style="font-size: 19px;"><strong><u>대행을 안 해도,</u></strong></span><br><span style="font-size: 19px;"><strong><u>글로 돈은 벌 수 있어요.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/9e045562-3989-46fb-89d6-085bc213c41b" alt="쿠팡파트너스 월별 정산표" data-asset-file-key="site/xoNelmZYAVZDQ6zV/9e045562-3989-46fb-89d6-085bc213c41b"></p>
+<p style="text-align:center;"><span style="font-size: 15px;color: #6B7280;">쿠팡파트너스 월별 정산</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">이건 제가 지식인에</span><br><span style="font-size: 19px;">글만 써서 받은</span><br><span style="font-size: 19px;">쿠팡파트너스 수수료예요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">예전 지식인 강의를 들은 분들도</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/e211f2f2-3ec2-49c6-aeae-a3ba91b00cdd" alt="예전 지식인 강의 수강생 수익" data-asset-file-key="site/xoNelmZYAVZDQ6zV/e211f2f2-3ec2-49c6-aeae-a3ba91b00cdd"></p>
+<p style="text-align:center;"><span style="font-size: 15px;color: #6B7280;">예전 지식인 강의 수강생 수익</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/3a4eef4f-0ede-499c-acf0-5a2c94abe500" alt="예전 지식인 강의 수강생 수익 인증" data-asset-file-key="site/xoNelmZYAVZDQ6zV/3a4eef4f-0ede-499c-acf0-5a2c94abe500"></p>
+<p style="text-align:center;"><span style="font-size: 15px;color: #6B7280;">예전 지식인 강의 수강생 수익</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">똑같이 받으셨고요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>광고주가 없어도,</u></strong></span><br><span style="font-size: 19px;"><strong><u>글은 돈이 됩니다.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h4 style="text-align:center;"><span style="font-size: 24px;">심지어 이때는</span><br><span style="font-size: 24px;">전부 손으로 썼었습니다.</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h1 style="text-align:center;"><span style="font-size: 36px;"><strong>하.지.만</strong></span></h1>
+<p style="text-align:center;"><br></p>
+<h3 style="text-align:center;"><span style="font-size: 36px;">이제 이 과정을</span><br><span style="font-size: 36px;">AI에게 똑같이</span><br><span style="font-size: 36px;">시킬 수 있습니다.</span></h3>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/e38b2877-4212-4b03-853b-052193d90032" alt="버튼 한 번에 글이 끝까지 나오는 화면" data-asset-file-key="site/xoNelmZYAVZDQ6zV/e38b2877-4212-4b03-853b-052193d90032"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">버튼 한 번에</span><br><span style="font-size: 19px;">이렇게 끝까지 나온 글을</span><br><span style="font-size: 19px;">쭉 읽어 보고 바로 발행합니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">나온 글에는 손대지 않았어요.</span><br><span style="font-size: 19px;">AI는 프롬프트에</span><br><span style="font-size: 19px;">딱 맞춰 글을 쓰거든요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">저는 이 방법 하나로</span><br><span style="font-size: 19px;">광고주 블로그 대행 글,</span><br><span style="font-size: 19px;">제 맛집 블로그,</span><br><span style="font-size: 19px;">쇼핑커넥트 글,</span><br><span style="font-size: 19px;">지식인 답변,</span><br><span style="font-size: 19px;">유튜브 대본까지</span><br><span style="font-size: 19px;"><strong>한 달에 100개 가까운 글</strong></span><span style="font-size: 19px;">을</span><br><span style="font-size: 19px;">AI로 씁니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/4d901d9e-9d5e-4958-9145-aaf29ab3dfad" alt="블로그 조회수 그래프" data-asset-file-key="site/xoNelmZYAVZDQ6zV/4d901d9e-9d5e-4958-9145-aaf29ab3dfad"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그러니까 블로그를</span><br><span style="font-size: 19px;">안 하셔도 괜찮습니다.</span><br><span style="font-size: 19px;"><strong><u>글로 돈을 버는 일이라면</u></strong></span><br><span style="font-size: 19px;"><strong><u>어디든 똑같이 통하는 방법</u></strong></span><span style="font-size: 19px;">이거든요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">예전엔 한 편 고치는 데</span><br><span style="font-size: 19px;">30~40분씩 걸렸는데,</span><br><span style="font-size: 19px;">지금은 </span><span style="font-size: 19px;"><strong>읽고 확인하는 데</strong></span><br><span style="font-size: 19px;"><strong>10분 안팎</strong></span><span style="font-size: 19px;">입니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">한 편에 20분 차이지만,</span><br><span style="font-size: 19px;">한 달이면 30시간 안팎입니다.</span><br><span style="font-size: 19px;">근데 이 방법을 아시면</span><br><span style="font-size: 19px;">하루 1편으로 만족 못하실걸요?</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h4 style="text-align:center;"><span style="font-size: 23px;">이런 작은 차이가 쌓이면</span><br><span style="font-size: 23px;">AI를 모르는 사람은</span><br><span style="font-size: 23px;">절대 못 따라잡을 만큼 벌어지죠</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그런데 그냥 AI에게 맡기면</span><br><span style="font-size: 19px;">어색한 문장이 보이고,</span><br><span style="font-size: 19px;">하지 말라고 한 것이 또 나오고,</span><br><span style="font-size: 19px;">결국 말투를 바꾸고</span><br><span style="font-size: 19px;">빠진 곳을 채우다 지치죠.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h1 style="text-align:center;"><span style="font-size: 36px;"><strong>처.음.엔</strong></span><br><span style="font-size: 36px;"><strong>저도 그랬습니다.</strong></span></h1>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">옛날엔 매번 40분씩</span><br><span style="font-size: 19px;">AI가 쓴 글을 고치고 있었어요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">쓰지 않는 단어가 계속 나왔고,</span></p>
+<p style="text-align:center;"><br><span style="font-size: 19px;">말투 규칙을 넣어도</span><br><span style="font-size: 19px;">또 다른 말투가 나오고,</span></p>
+<p style="text-align:center;"><br><span style="font-size: 19px;">한 번 고쳐도</span><br><span style="font-size: 19px;">또 다른 문제가 생겼었죠.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/035a883f-1f6b-4dbe-b3f3-f175c5e4d754" alt="7.gif" data-asset-file-key="site/xoNelmZYAVZDQ6zV/035a883f-1f6b-4dbe-b3f3-f175c5e4d754"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">글 쓰는 건 결국</span><br><span style="font-size: 19px;">그림 그리기랑 비슷합니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">선을 잘못 그으면</span><br><span style="font-size: 19px;">지우개로 지우고 다시 긋잖아요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br><span style="font-size: 19px;">아무리 잘 덧그려도</span><br><span style="font-size: 19px;">지운 자리는 티가 납니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>글도 똑같아서,</u></strong></span><br><span style="font-size: 19px;"><strong><u>나중에 고친 자리는</u></strong></span><br><span style="font-size: 19px;"><strong><u>어색하게 남아요.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그래서 애매한 초안은</span><br><span style="font-size: 19px;">오히려 고치는 데</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">시간이 더 듭니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그러다 고치기 귀찮아서</span><br><span style="font-size: 19px;">글쓰기를 아예</span><br><span style="font-size: 19px;">놓아 버리기도 하고요...</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="color: #DC2626;font-size: 19px;">그 사이 딸깍으로</span><br><span style="color: #DC2626;font-size: 19px;">하루에 몇십 편씩 찍어 내는 사람은</span><br><span style="font-size: 19px;color: #DC2626;">훨씬 앞서가죠.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/67cbe0eb-93fb-41d9-a904-e34f8d103c73" alt="8.gif" data-asset-file-key="site/xoNelmZYAVZDQ6zV/67cbe0eb-93fb-41d9-a904-e34f8d103c73"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 23px;"><strong>그래도 지금처럼 고치고</strong></span></p>
+<p style="text-align:center;"><span style="font-size: 23px;"><strong>또 고치며 지내실 건가요?</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그러시다면 굳이</span><br><span style="font-size: 19px;">이 강의를 듣지 않으셔도 됩니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그래서 만든 강의가</span><br><span style="font-size: 19px;"><strong><u>지우개 없는 글쓰기</u></strong></span><span style="font-size: 19px;">입니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">단순히 블로그 잘 쓰는 요령을</span><br><span style="font-size: 19px;">알려 드리는 강의가 아니에요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>AI에게 내가 원하는 글을</u></strong></span><br><span style="font-size: 19px;"><strong><u>처음부터 쓰게 하는 법,</u></strong></span><br><span style="font-size: 19px;"><strong><u>그 자체</u></strong></span><span style="font-size: 19px;">를 알려 드립니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그래서 블로그든 인스타그램이든</span><br><span style="font-size: 19px;">스레드든 유튜브 대본이든,</span><br><span style="font-size: 19px;">텍스트로 만드는 건</span><br><span style="font-size: 19px;">전부 달라집니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">/</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/f834e1b8-25d8-4872-8add-ad53ae5f2822" alt="1.jpg" data-asset-file-key="site/xoNelmZYAVZDQ6zV/f834e1b8-25d8-4872-8add-ad53ae5f2822"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>이 강의에서 가져가실 건</strong></span><br><span style="font-size: 24px;"><strong>딱 1가지입니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>원하는 결과가 나오려면</u></strong></span><br><span style="font-size: 19px;"><strong><u>어디를 어떻게 고쳐야 할지.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="color: #DC2626;font-size: 19px;"><strong>AI 글을 그럴듯하게 만드는 방법은</strong></span><br><span style="color: #DC2626;font-size: 19px;"><strong>여기저기 많아요.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그런데 </span><span style="font-size: 19px;"><strong>마지막 완성도를</strong></span><br><span style="font-size: 19px;"><strong>올리는 방법</strong></span><span style="font-size: 19px;">을 알려 주는 사람은</span><br><span style="font-size: 19px;">저는 지금까지 한 명도 못 봤습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">이걸 알고 나면</span><br><span style="font-size: 19px;">이렇게 바뀝니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">글이 나오면 쭉 읽고,</span><br><span style="font-size: 19px;">들어가면 안 되는 부분이</span><br><span style="font-size: 19px;">있는지 확인하고,</span><br><span style="font-size: 19px;">발행을 누릅니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">진짜 장담하겠습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/288e4b83-0fa8-4d19-be4d-4faa8940cd08" alt="20261205_001700.png" data-asset-file-key="site/xoNelmZYAVZDQ6zV/288e4b83-0fa8-4d19-be4d-4faa8940cd08"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">저는 이 방법을 깨닫고</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">몇 년을 쉬던 블로그도 다시 열었고,</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/81a30227-185d-4fe6-a0aa-524b3fdbe028" alt="20261205_002144.png" data-asset-file-key="site/xoNelmZYAVZDQ6zV/81a30227-185d-4fe6-a0aa-524b3fdbe028"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">한 번에 여러 편씩</span><br><span style="font-size: 19px;">예약 발행도 걸어 둡니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">저만큼 많이 쓰지 않으셔도 돼요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>하루에 한 편만 써도,</strong></span><br><span style="font-size: 19px;"><strong>한 편에 30~40분씩만 줄면</strong></span><br><span style="font-size: 19px;"><strong>한 달에 15~20시간</strong></span><span style="font-size: 19px;">이 남습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그 시간에 저는</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">훨씬 더 가치있는 일에 투자합니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">글을 고치는 사람이 아니라,</span><br><span style="font-size: 19px;"><strong><u>어떤 글을 원하는지</u></strong></span><br><span style="font-size: 19px;"><strong><u>정하는 사람</u></strong></span><span style="font-size: 19px;">이 되는 거죠.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h1 style="text-align:center;"><span style="font-size: 36px;"><strong>솔.직.히</strong></span></h1>
+<p style="text-align:center;"><br></p>
+<h3 style="text-align:center;"><span style="font-size: 36px;">저는 딸깍을</span><br><span style="font-size: 36px;">절대로 안 믿던 사람이었어요</span></h3>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/3399619d-05ef-447d-b2c4-4096d8326e38" alt="5 (1).png" data-asset-file-key="site/xoNelmZYAVZDQ6zV/3399619d-05ef-447d-b2c4-4096d8326e38"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">21년부터 6년 가까이</span><br><span style="font-size: 19px;">마케팅만 했고,</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">지금도 마케팅 대행사를</span><br><span style="font-size: 19px;">운영하면서</span><br><span style="font-size: 19px;">광고주 블로그 글을 씁니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">몇 년을 손으로 글을 써 왔으니</span><br><span style="font-size: 19px;"><strong>&quot;그래도 글은 사람이 써야지&quot;</strong></span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">라고 생각했습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그런데 AI를 쓰다 보니까 알겠더라고요?</span><br><br><span style="font-size: 19px;"><strong>&quot;이제는 좀 똑똑해졌는데?&quot;</strong></span><br><span style="font-size: 19px;"><strong>&quot;진짜 딸깍이 가능하지 않을까?&quot;</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그래서 AI 자체를 파고들었습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h4 style="text-align:center;"><span style="font-size: 23px;">이 방법을 알아내려고</span><br><span style="font-size: 23px;">지갑도 탈탈 털었습니다.</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/3f92e4f7-3af8-41d0-835f-590fc4a84881" alt="KakaoTalk_20261205_003401007.jpg" data-asset-file-key="site/xoNelmZYAVZDQ6zV/3f92e4f7-3af8-41d0-835f-590fc4a84881"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">AI 구독료로만 6개월 동안</span><br><span style="font-size: 19px;">거의 3,000달러를 썼네요..</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br><span style="font-size: 19px;"><strong>100만 원 넘게 낸 날도 있었고,</strong></span><br><span style="font-size: 19px;"><strong>지금도 매달 70만 원씩</strong></span><span style="font-size: 19px;"> 냅니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">프롬프트를 하루에</span><br><span style="font-size: 19px;">몇 시간씩 다듬고,</span><br><span style="font-size: 19px;">안 되면 왜 안 됐는지</span><br><span style="font-size: 19px;">이유를 찾았습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">이렇게 거의 4백만 원을 쓰며</span><br><span style="font-size: 19px;">알아낸 걸 이 강의에</span><br><span style="font-size: 19px;">꾹꾹 눌러 담았습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>대충 알려 드릴 생각은</strong></span><br><span style="font-size: 19px;"><strong>1도 없습니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>그래도 결제가 고민되신다면</strong></span><br><span style="font-size: 24px;"><strong>사지 않으셔도 괜찮습니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">저처럼 혼자해보셔도 됩니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1. 구독료를 몇백만 원 내고,</span><br><span style="font-size: 19px;">2. 프롬프트를 하루 몇 시간씩 다듬고,</span><br><span style="font-size: 19px;">3. 됐다가 안 됐다가 할 때마다</span><br><span style="font-size: 19px;">이유를 찾아 헤매게 되죠.</span></p>
+<p style="text-align:center;"><br></p>
+<h4 style="text-align:center;"><span style="font-size: 24px;">결국 </span><span style="font-size: 24px;"><strong><u>방법</u></strong></span><span style="font-size: 24px;">은</span><br><span style="font-size: 24px;">두 가지밖에 없습니다</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>첫째는 혼자 돈과 시간을 들여</u></strong></span><br><span style="font-size: 19px;"><strong><u>원인을 하나씩 찾는 방법</u></strong></span><span style="font-size: 19px;">이고,</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>둘째는 제가 몇백만 원 들여 찾은</u></strong></span><br><span style="font-size: 19px;"><strong><u>순서를 3주 만에 가져가는 방법</u></strong></span><span style="font-size: 19px;">입니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/0286be2c-f5d3-4f28-b4d9-43a160aabbf9" alt="11.gif" data-asset-file-key="site/xoNelmZYAVZDQ6zV/0286be2c-f5d3-4f28-b4d9-43a160aabbf9"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>제가 실제로</strong></span><br><span style="font-size: 24px;"><strong>딸깍으로 글을 뽑는 과정을</strong></span><br><span style="font-size: 24px;"><strong>단 하나도 빼지 않고</strong></span><br><span style="font-size: 24px;"><strong>다 보여 드리겠습니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>무슨 콘텐츠든 AI에게</u></strong></span><br><span style="font-size: 19px;"><strong><u>원하는 수준으로 글 쓰는 방법</u></strong></span><span style="font-size: 19px;">을</span><br><span style="font-size: 19px;">가져가세요.</span></p>
+<p style="text-align:center;"><br></p><p style="text-align:center;"><br></p><p style="text-align:center;"><a class="buy" data-where="중간" href="https://bluetimer.crekit.io/l/deals/87506mjq">강의 신청하러 가기</a></p><p style="text-align:center;"><br></p><p style="text-align:center;"><span style="font-size: 15px;color:#6b7280;">누르면 가격과 결제 화면이 나옵니다</span></p><p style="text-align:center;"><br></p><p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<hr>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<h4 style="text-align:center;"><span style="font-size: 24px;">&quot;나는 코딩도 모르고</span><br><span style="font-size: 24px;">AI도 잘 모르는데?&quot;</span></h4>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong><u>코딩은 몰라도 됩니다.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">GPT나 클로드 같은</span><br><span style="font-size: 19px;">말로 시키면 끝입니다.</span><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>녹화 강의라서</strong></span><br><span style="font-size: 19px;"><strong>결제하시면 바로</strong></span><br><span style="font-size: 19px;"><strong>1강부터 보실 수 있습니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">전체 약 9시간이고,</span><br><span style="font-size: 19px;">원하는 시간에</span><br><span style="font-size: 19px;">여러 번 돌려 보셔도 됩니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">어차피 내용이 너무 많아서</span><br><span style="font-size: 19px;">무조건 여러번 보셔야 될 거예요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">하다가 막히면</span><br><span style="font-size: 19px;">카카오톡 채널로</span><br><span style="font-size: 19px;">직접 물어보시면 됩니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>강의 목차</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>&lt;1강&gt;</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1. 상위 1%만 알고 있는 AI의 진짜 원리</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">2. 100번 말해도 AI가 내 말을 안 듣던 결정적 이유</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">3. AI 글쓰기를 무조건 망치는 프롬프트 작성법</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">4. 평생 80%짜리 초안만 쓰게 되는 이유</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">5. AI는 왜 내가 쓴 프롬프트만 맨날 무시할까?</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">6. 100번 고치던 걸 1번으로 줄이는 방법</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>&lt;2강&gt;</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1. 나만의 글을 쓰기 위한 기초 다지기</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">2. 딸깍을 위해서 꼭 필요한 1가지 개념</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">3. 프롬프트 1글자도 대충 쓰면 안 되는 이유</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">4. 똑같은 자료도 AI는 다르게 읽는다</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">5. 프롬프트가 길어질수록 글이 깨지는 원인</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">6. 1가지 지침으로 매번 다른 글을 쓰는 방법</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">7. 한번에 글을 써주는 AI 글쓰기 직원 만들기</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>&lt;3강&gt;</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1. N명의 AI 직원을 고용하고 일을 시키자</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">2. 월 500을 벌어다주는 블로그 공장 설계도</span></p>
+<p style="text-align:center;"><span style="font-size: 19px;">3. 딸깍에 부스터를 달아주는 엔지니어링 개념</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1강, 2강, 3강을 마치면</span><br><span style="font-size: 19px;"><strong><u>딸깍으로 바로 발행이 가능한 수준의</u></strong></span><br><span style="font-size: 19px;"><strong><u>글이 나오도록 만들어드릴 겁니다.</u></strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><img src="https://public-assets.crekit.io/site/xoNelmZYAVZDQ6zV/74f64718-4665-439a-bb4a-9c94dd86877f" alt="2.jpg" data-asset-file-key="site/xoNelmZYAVZDQ6zV/74f64718-4665-439a-bb4a-9c94dd86877f"></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><hr></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>강의를 결제하시면 받는 것</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">1. 지우개 없는 글쓰기 본 강의 3강 · 녹화 약 9시간</span><br><span style="font-size: 19px;"><strong>(370,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">2. 지침을 대신 검사하고 고쳐 주는 AI 스킬 「지침 다듬기」</span><br><span style="font-size: 19px;"><strong>(590,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">3. 광고주 매출을 올린 블로그 발행 흐름 설계도</span><br><span style="font-size: 19px;"><strong>(500,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">4. 제가 실제로 쓰는 글 지침 원본 3종 (블로그 대행 글 · 지식인 답 · 유튜브 대본)</span><br><span style="font-size: 19px;"><strong>(490,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">5. 1기 라이브 질문·답 녹화본</span><br><span style="font-size: 19px;"><strong>(150,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">6. 지침 고치는 공식 한 장</span><br><span style="font-size: 19px;"><strong>(49,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">7. 지침 고친 뒤 여러 편을 나란히 보는 시험 표</span><br><span style="font-size: 19px;"><strong>(30,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">8. 막히면 카카오톡 채널로 직접 질문 (1년)</span><br><span style="font-size: 19px;"><strong>(300,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">9. 수강생 단톡방</span><br><span style="font-size: 19px;"><strong>(300,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">10. 후기를 남기시면 드리는 선물: 클로드 코드 원데이 강의</span><br><span style="font-size: 19px;"><strong>(149,000원)</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 24px;"><strong>모두 2,928,000원의 가치!</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">그래도 아직 망설여지시면</span><br><span style="font-size: 19px;">지금 구매 안 하셔도 괜찮습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">자리 수 제한도 없어요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">나중에 필요해지면</span><br><span style="font-size: 19px;">그때 오셔도 됩니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">다만 그때는</span><br><span style="font-size: 19px;">이 가격이 아닐 수도 있습니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>결제하시는 분이 늘수록</strong></span><br><span style="font-size: 19px;"><strong>값이 오릅니다.</strong></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><strong>구매하고 7일 안에</strong></span><br><span style="font-size: 19px;"><strong>하나도 듣지 않았다면</strong></span><br><span style="font-size: 19px;"><strong>환불</strong></span><span style="font-size: 19px;">해 드립니다.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">어차피 들으실 거라면</span><br><span style="font-size: 19px;">값 오르기 전에 미리 시작하세요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">궁금하신 내용이 있으시거나</span><br><span style="font-size: 19px;">나한테 맞는 강의일까 고민되시면</span><br><span style="font-size: 19px;">카톡 채널로 문의주세요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;"><a href="https://pf.kakao.com/_uzIxhxj/chat" target="_blank" rel="noopener noreferrer">https://pf.kakao.com/_uzIxhxj/chat</a></span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">솔직하게 말씀드릴게요.</span></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><br></p>
+<p style="text-align:center;"><span style="font-size: 19px;">저는 이 강의를 많이 팔기보다,</span><br><span style="font-size: 19px;"><strong><u>매일 글을 고치다 지쳐서</u></strong></span><br><span style="font-size: 19px;"><strong><u>AI 글쓰기를 놓으려는 분</u></strong></span><span style="font-size: 19px;">께</span><br><span style="font-size: 19px;">꼭 닿았으면 좋겠습니다.</span></p>
+<p style="text-align:center;"><br></p><p style="text-align:center;"><br></p><p style="text-align:center;"><a class="buy" data-where="끝" href="https://bluetimer.crekit.io/l/deals/87506mjq">강의 신청하러 가기</a></p><p style="text-align:center;"><br></p><p style="text-align:center;"><span style="font-size: 15px;color:#6b7280;">누르면 가격과 결제 화면이 나옵니다</span></p><p style="text-align:center;"><br></p><p style="text-align:center;"><br></p><p style="text-align:center;margin:24px 0 32px;"><a href="privacy.html" style="font-size:14px;color:#6b7280;text-decoration:underline;">개인정보 처리방침</a></p></main>
+<script>
+if (window.clarity) window.clarity('set', 'page_kind', '랜딩');
+document.querySelectorAll('a.buy').forEach(function (a) {
+  a.addEventListener('click', function () {
+    if (window.siteTrack) window.siteTrack('신청_버튼_누름', { 자리: a.getAttribute('data-where') || '' });
+  });
+});
+</script>
+<!-- site-measure:body -->
+<script>
+if (window.__sm && !window.__sm.off) {
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var root = document.querySelector('main'); if (!root) return;
+  var NOT_BOX = /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/;
+  function waiting(strict) {
+    var c = root.children, any = 0;
+    for (var j = 0; j < c.length; j++) {
+      if (NOT_BOX.test(c[j].tagName)) continue;
+      any++;
+      if (!(c[j].classList.contains('loading') || c[j].hasAttribute('data-sm-wait'))) return false;
+    }
+    return strict ? any > 0 : true;
+  }
+  if (waiting(true)) {
+    var wait = new MutationObserver(function () { if (!waiting(false)) { wait.disconnect(); start(); } });
+    wait.observe(root, { childList: true });
+  } else start();
+
+  // GA4 문자열 파라미터 100자 한도를 넘지 않게 칸별 머문 초를 줄여 담는다(비어 있지 않은 칸이 짧으면 "5:2,10:4", 길면 20칸 CSV "2,4,0,...").
+  function compactDwell(dwell) {
+    var pairs = [], csv = [];
+    for (var k = 1; k <= 20; k++) {
+      var p = k * 5, sec = Math.min(999, dwell[p] || 0);
+      csv.push(sec);
+      if (sec > 0) pairs.push(p + ':' + sec);
+    }
+    var s = pairs.join(',');
+    return s.length <= 95 ? s : csv.join(',');
+  }
+
+  function clOk() {
+    return typeof window.clarity === 'function' && !(window.__sm && window.__sm.clStopped && window.__sm.clStopped());
+  }
+
+  function start() {
+    var bs = [].filter.call(root.children, function (c) { return !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(c.tagName); }), n = bs.length; if (!n) return;
+    var rep = {}, next = 5, maxPos = 0, total = 0, vis = {}, dwell = {};
+    for (var k = 1; k <= 20; k++) rep[k * 5] = bs[Math.min(n - 1, Math.ceil(n * k / 20) - 1)];
+    function label(el) { var t = '', x = el; while (x && !t) { if (!/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(x.tagName)) { t = (x.closest('.ph-no-capture, [data-clarity-mask="true"]') || x.querySelector('.ph-no-capture, [data-clarity-mask="true"]')) ? '[hidden]' : ((x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40) || (x.tagName === 'IMG' || x.querySelector('img') ? '[image]' : '')); } x = x.nextElementSibling; } return t; }
+    function reach(q) {
+      while (next <= q && next <= 100) {
+        var t = label(rep[next]);
+        if (window.gtag) window.gtag('event', 'desc_position', { position: next, label: t });
+        next += 5;
+      }
+      if (clOk()) {
+        window.clarity('set', 'max_position', String(maxPos));
+        window.clarity('event', 'section_seen');
+      }
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var el = e.target, q = el.__pos;
+        if (e.isIntersecting !== !!el.__vis) { el.__vis = e.isIntersecting; vis[q] = (vis[q] || 0) + (e.isIntersecting ? 1 : -1); }
+        if (e.isIntersecting && q > maxPos) { maxPos = q; reach(q); }
+      });
+    });
+    for (var i = 0; i < n; i++) { bs[i].__pos = Math.ceil((i + 1) * 20 / n) * 5; io.observe(bs[i]); }
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      var any = 0;
+      for (var q in vis) if (vis[q] > 0) { dwell[q] = (dwell[q] || 0) + 1; any = 1; }
+      if (any) total++;
+    }, 1000);
+    var lastSig = '';
+    function bye() {
+      if (window.__sm && window.__sm.pageleave === false) return;
+      var d = compactDwell(dwell), sig = maxPos + '|' + total + '|' + d;
+      if (sig === lastSig || (!maxPos && !total)) return;
+      lastSig = sig;
+      if (window.gtag) window.gtag('event', 'page_leave_depth', { position: maxPos, dwell_sec: d, total_sec: total, transport_type: 'beacon' });
+      if (clOk()) {
+        window.clarity('set', 'max_position', String(maxPos));
+        window.clarity('event', 'page_leave_depth');
+      }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') bye(); });
+    window.addEventListener('pagehide', bye);
+    window.__smSeen = [].slice.call(bs);
+  }
+})();
+}
+</script>
+<!-- /site-measure:body -->
+
+</body></html>
